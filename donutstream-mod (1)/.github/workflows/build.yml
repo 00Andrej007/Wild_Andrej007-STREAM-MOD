@@ -1,0 +1,31 @@
+name: DonutStream Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java einrichten
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Gradle einrichten
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Mod bauen
+        run: gradle build
+
+      - name: JAR speichern
+        uses: actions/upload-artifact@v4
+        with:
+          name: DonutStream
+          path: build/libs/*.jar
